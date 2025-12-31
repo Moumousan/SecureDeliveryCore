@@ -32,54 +32,5 @@ public protocol SecurePayloadCryptoEngine: Sendable {
     ) throws -> Data
 }
 
-// MARK: - v0 実装：暗号化しないエンジン
 
-public struct PlaintextCryptoEngine: SecurePayloadCryptoEngine {
 
-    public init() {}
-
-    public func encrypt(
-        plaintext: Data,
-        using keyID: String
-    ) throws -> (ciphertext: Data, header: EncryptionHeader) {
-        // v0 では暗号化せず、そのまま返す
-        let header = EncryptionHeader(
-            scheme: .none,
-            keyID: nil,
-            nonceBase64: nil,
-            extraInfo: nil
-        )
-        return (ciphertext: plaintext, header: header)
-    }
-
-    public func decrypt(
-        ciphertext: Data,
-        header: EncryptionHeader
-    ) throws -> Data {
-        // 暗号化されていない前提なので、そのまま返す
-        ciphertext
-    }
-}
-
-// MARK: - Factory（Metal の RendererFactory と同じイメージ）
-
-public enum SecureCryptoFactory {
-
-    public static func make(
-        preferred backend: CryptoBackend = .none
-    ) -> any SecurePayloadCryptoEngine {
-        switch backend {
-        case .none:
-            return PlaintextCryptoEngine()
-
-        case .cryptoKit:
-            // 将来、CryptoKit を使った実装を入れる。
-            // まだないので v0 ではプレーンにフォールバック。
-            return PlaintextCryptoEngine()
-
-        case .external:
-            // 将来、PklSprout 連携などを入れる。
-            return PlaintextCryptoEngine()
-        }
-    }
-}
