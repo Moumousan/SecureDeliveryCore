@@ -5,6 +5,14 @@
 //  Created by SNI on 2025/12/31.
 //
 
+
+//
+//  SecureDeliveryService.swift
+//  SecureDeliveryCore
+//
+//  Created by SNI on 2025/12/31.
+//
+
 import Foundation
 
 /// ペイロード + マニフェスト + 署名 + 暗号化を一括で扱うヘルパー。
